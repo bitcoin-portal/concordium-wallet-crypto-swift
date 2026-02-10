@@ -43,6 +43,9 @@ swift-bindings: # produces './generated/bindings'
 	# The remaining files (header and renamed modulemap) should go into the framework
 	# (the directory is passed to 'xcodebuild -create-xcframework' via '-headers').
 	mv ./generated/bindings/crypto.swift ./Sources/ConcordiumWalletCrypto/generated.swift
+	# Post-process: Preserve backward compatibility for MicroCCDAmount naming
+	# UniFFI 0.31+ converts to camelCase (MicroCcdAmount), but we need PascalCase for compatibility
+	sed -i '' 's/MicroCcdAmount/MicroCCDAmount/g' ./Sources/ConcordiumWalletCrypto/generated.swift
 	mv ./generated/bindings/cryptoFFI.modulemap ./generated/bindings/module.modulemap
 
 # BUILD STATIC LIBRARIES #

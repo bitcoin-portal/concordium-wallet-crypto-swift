@@ -5109,7 +5109,7 @@ public struct SecToPubTransferData: Equatable, Hashable {
     /**
      * The amount to transfer in microCCD.
      */
-    public var transferAmount: MicroCcdAmount
+    public var transferAmount: MicroCCDAmount
     /**
      * The transfer index of the transfer
      */
@@ -5129,7 +5129,7 @@ public struct SecToPubTransferData: Equatable, Hashable {
          */remainingAmount: Bytes, 
         /**
          * The amount to transfer in microCCD.
-         */transferAmount: MicroCcdAmount, 
+         */transferAmount: MicroCCDAmount, 
         /**
          * The transfer index of the transfer
          */index: UInt64, 
@@ -9569,25 +9569,25 @@ public func FfiConverterTypeBytes_lower(_ value: Bytes) -> RustBuffer {
  * Typealias from the type name used in the UDL file to the builtin type.  This
  * is needed because the UDL type name is used in function/method signatures.
  */
-public typealias MicroCcdAmount = UInt64
+public typealias MicroCCDAmount = UInt64
 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
 public struct FfiConverterTypeMicroCCDAmount: FfiConverter {
-    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MicroCcdAmount {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> MicroCCDAmount {
         return try FfiConverterUInt64.read(from: &buf)
     }
 
-    public static func write(_ value: MicroCcdAmount, into buf: inout [UInt8]) {
+    public static func write(_ value: MicroCCDAmount, into buf: inout [UInt8]) {
         return FfiConverterUInt64.write(value, into: &buf)
     }
 
-    public static func lift(_ value: UInt64) throws -> MicroCcdAmount {
+    public static func lift(_ value: UInt64) throws -> MicroCCDAmount {
         return try FfiConverterUInt64.lift(value)
     }
 
-    public static func lower(_ value: MicroCcdAmount) -> UInt64 {
+    public static func lower(_ value: MicroCCDAmount) -> UInt64 {
         return FfiConverterUInt64.lower(value)
     }
 }
@@ -9596,14 +9596,14 @@ public struct FfiConverterTypeMicroCCDAmount: FfiConverter {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeMicroCCDAmount_lift(_ value: UInt64) throws -> MicroCcdAmount {
+public func FfiConverterTypeMicroCCDAmount_lift(_ value: UInt64) throws -> MicroCCDAmount {
     return try FfiConverterTypeMicroCCDAmount.lift(value)
 }
 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeMicroCCDAmount_lower(_ value: MicroCcdAmount) -> UInt64 {
+public func FfiConverterTypeMicroCCDAmount_lower(_ value: MicroCCDAmount) -> UInt64 {
     return FfiConverterTypeMicroCCDAmount.lower(value)
 }
 
@@ -9745,7 +9745,7 @@ public func createVerifiablePresentationV1(request: RequestV1, global: GlobalCon
 /**
  * Attempt to decryp the encrypted amount with the given encryption key
  */
-public func decryptAmount(encryptedAmount: Bytes, encryptionSecretKey: Bytes)throws  -> MicroCcdAmount  {
+public func decryptAmount(encryptedAmount: Bytes, encryptionSecretKey: Bytes)throws  -> MicroCCDAmount  {
     return try  FfiConverterTypeMicroCCDAmount_lift(try rustCallWithError(FfiConverterTypeConcordiumWalletCryptoError_lift) {
     uniffi_concordium_wallet_crypto_uniffi_fn_func_decrypt_amount(
         FfiConverterTypeBytes_lower(encryptedAmount),
@@ -9998,7 +9998,7 @@ public func proveIdentityStatement(seed: Bytes, net: Network, globalContext: Glo
 /**
  * Construct the payload for a TransferToPublic transaction. The `to_transfer` amount is specififed in microCCD.
  */
-public func secToPubTransferData(ctx: GlobalContext, senderSecretKey: Bytes, inputAmount: InputEncryptedAmount, toTransfer: MicroCcdAmount)throws  -> SecToPubTransferData  {
+public func secToPubTransferData(ctx: GlobalContext, senderSecretKey: Bytes, inputAmount: InputEncryptedAmount, toTransfer: MicroCCDAmount)throws  -> SecToPubTransferData  {
     return try  FfiConverterTypeSecToPubTransferData_lift(try rustCallWithError(FfiConverterTypeConcordiumWalletCryptoError_lift) {
     uniffi_concordium_wallet_crypto_uniffi_fn_func_sec_to_pub_transfer_data(
         FfiConverterTypeGlobalContext_lower(ctx),
