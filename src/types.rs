@@ -1,6 +1,5 @@
 use std::collections::HashMap;
 
-use crate::UniffiCustomTypeConverter;
 use concordium_base::{
     contracts_common::{AccountAddressParseError, Amount},
     hashes::HashBytes,
@@ -82,20 +81,10 @@ impl AsRef<[u8]> for Bytes {
     }
 }
 
-impl UniffiCustomTypeConverter for Bytes {
-    type Builtin = Vec<u8>;
-
-    fn into_custom(val: Self::Builtin) -> uniffi::Result<Self>
-    where
-        Self: Sized,
-    {
-        Ok(Bytes(val))
-    }
-
-    fn from_custom(obj: Self) -> Self::Builtin {
-        obj.0
-    }
-}
+uniffi::custom_type!(Bytes, Vec<u8>, {
+    try_lift: |val| Ok(Bytes(val)),
+    lower: |obj| obj.0,
+});
 
 /// u64 wrapper which serializes as `String`, thus forming a bridge to
 /// [`Amount`]
@@ -119,20 +108,10 @@ impl<'de> serde::Deserialize<'de> for MicroCCDAmount {
     }
 }
 
-impl UniffiCustomTypeConverter for MicroCCDAmount {
-    type Builtin = u64;
-
-    fn into_custom(val: Self::Builtin) -> uniffi::Result<Self>
-    where
-        Self: Sized,
-    {
-        Ok(MicroCCDAmount(val))
-    }
-
-    fn from_custom(obj: Self) -> Self::Builtin {
-        obj.0
-    }
-}
+uniffi::custom_type!(MicroCCDAmount, u64, {
+    try_lift: |val| Ok(MicroCCDAmount(val)),
+    lower: |obj| obj.0,
+});
 
 impl From<MicroCCDAmount> for Amount {
     fn from(value: MicroCCDAmount) -> Self {
